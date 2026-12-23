@@ -1,10 +1,10 @@
 
 ### Переменные для виртуальной машины (yandex_compute_instance)
 
-variable "vm_web_name" {
+variable "vm_web_role" {
   type        = string
-  default     = "netology-develop-platform-web"
-  description = "Имя виртуальной машины"
+  default     = "web"
+  description = "Роль виртуальной машины web"
 }
 
 variable "vm_web_platform_id" {
@@ -65,10 +65,10 @@ variable "vm_db_cidr" {
   description = "CIDR подсети для зоны ru-central1-b"
 }
 
-variable "vm_db_name" {
+variable "vm_db_role" {
   type        = string
-  default     = "netology-develop-platform-db"
-  description = "Имя второй виртуальной машины"
+  default     = "db"
+  description = "Роль второй виртуальной машины db"
 }
 
 variable "vm_db_platform_id" {

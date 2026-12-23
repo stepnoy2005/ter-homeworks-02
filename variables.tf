@@ -1,5 +1,22 @@
 ###cloud vars
 
+variable "project_name" {
+  type        = string
+  default     = "netology"
+  description = "Название проекта"
+}
+
+variable "env_name" {
+  type        = string
+  default     = "develop"
+  description = "Окружение (среда)"
+}
+
+variable "platform_role" {
+  type        = string
+  default     = "platform"
+  description = "Роль инфраструктуры"
+}
 
 variable "cloud_id" {
   type        = string

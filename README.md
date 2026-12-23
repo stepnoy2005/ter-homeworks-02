@@ -18,3 +18,44 @@
 
 2. **Подключение по SSH и проверка внешнего IP через `curl ifconfig.me`:**
    ![Проверка IP через SSH](img/ssh-curl-ip.png)
+
+---
+
+### Задание 3
+
+* Все переменные первой виртуальной машины (`vm_web_*`) перенесены из `variables.tf` в отдельный файл `vms_platform.tf`.
+* В файл `vms_platform.tf` добавлены переменные с префиксом `vm_db_*` для второй виртуальной машины (`netology-develop-platform-db`, `cores = 2`, `memory = 2`, `core_fraction = 20`), а в `main.tf` добавлена вторая подсеть и ресурс ВМ.
+* **Примечание по зоне доступности и платформе:** указанная в методичке зона `ru-central1-b` в актуальном Yandex Cloud недоступна для создания новых ресурсов (`Zone ru-central1-b is not available`), поэтому вторая ВМ и её подсеть развёрнуты в актуальной зоне `ru-central1-d` на поддерживаемой в этой зоне платформе `standard-v3`.
+
+**Скриншот обеих виртуальных машин в личном кабинете Yandex Cloud:**
+![Две ВМ в Yandex Cloud](img/yc-two-vms.png)
+
+---
+
+### Задание 4
+
+В файле `outputs.tf` объявлен единый выходной блок `vms_info`, динамически собирающий `instance_name`, `external_ip` и `fqdn` для обеих ВМ без хардкода.
+
+**Вывод команды `terraform output`:**
+```hcl
+vms_info = [
+  {
+    "external_ip" = "89.169.150.232"
+    "fqdn" = "fhmgslqamldvm9o33bh8.auto.internal"
+    "instance_name" = "netology-develop-platform-web"
+  },
+  {
+    "external_ip" = "51.250.35.96"
+    "fqdn" = "fv456ogomvpersc9bqs3.auto.internal"
+    "instance_name" = "netology-develop-platform-db"
+  },
+]
+```
+
+---
+
+### Задание 5
+
+* В файле `locals.tf` создан единый блок `locals`, формирующий имена виртуальных машин (`vm_web_full_name` и `vm_db_full_name`) с помощью интерполяции `${...}` из нескольких базовых переменных (`project_name`, `env_name`, `platform_role` и ролей ВМ).
+* В `main.tf` значения `name` у обоих ресурсов ВМ заменены на `local.vm_web_full_name` и `local.vm_db_full_name`.
+* Проверка через `terraform plan` показала `No changes. Your infrastructure matches the configuration.`
